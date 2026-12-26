@@ -418,6 +418,16 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
 .to-top:hover{border-color:var(--cool);background:var(--card)}
 .to-top:active{transform:scale(.94)}
 @media(max-width:640px){.to-top{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+/* PHONE FOLD: first few owners, outlets and source cards + Show more buttons */
+.fold-btn{display:none}
+@media(max-width:640px){
+ #colOwners:not(.expanded) > .tnode:nth-child(n+8),
+ #colOutlets:not(.expanded) > .tnode:nth-child(n+8),
+ #sources:not(.show-all) .src-grid .src-card:nth-child(n+2){display:none}
+ .fold-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 100%;min-height:44px;margin-top:4px;padding:8px 16px;border-radius:12px;border:1px dashed var(--line2);background:var(--card);color:var(--cool);font:700 .72rem var(--mono);letter-spacing:.4px;cursor:pointer;touch-action:manipulation}
+ .fold-btn:hover,.fold-btn:active{border-color:var(--cool);background:var(--panel2)}
+ #sources .src-grid{margin-bottom:14px}
+}
 </style>
 </head>
 <body>
@@ -1244,6 +1254,33 @@ outletEls.forEach((el,ix)=>{
     window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   });
   update();
+})();
+
+// ============ PHONE FOLD: owners, outlets, sources ============
+(function(){
+  const mq=window.matchMedia?window.matchMedia('(max-width:640px)'):{matches:false};
+  function addBtn(host,label,onToggle){
+    const b=document.createElement('button');
+    b.type='button'; b.className='fold-btn'; b.setAttribute('aria-expanded','false');
+    b.textContent='Show all '+label+' ▾';
+    b.addEventListener('click',()=>{
+      const open=onToggle();
+      b.setAttribute('aria-expanded',String(open));
+      b.textContent=open?'Show fewer ▴':'Show all '+label+' ▾';
+    });
+    host.appendChild(b); return b;
+  }
+  const ownCol=document.getElementById('colOwners'), outCol=document.getElementById('colOutlets');
+  if(ownCol) addBtn(ownCol,ownCol.querySelectorAll('.tnode').length+' owners',()=>ownCol.classList.toggle('expanded'));
+  if(outCol) addBtn(outCol,outCol.querySelectorAll('.tnode').length+' outlets',()=>outCol.classList.toggle('expanded'));
+  const srcGrid=document.querySelector('.src-grid'), srcSec=document.getElementById('sources');
+  if(srcGrid&&srcSec){
+    const n=srcGrid.querySelectorAll('.src-card').length;
+    const b=addBtn(srcSec,n+' source groups',()=>srcSec.classList.toggle('show-all'));
+    b.classList.add('src-more');
+    const jumpSrc=document.querySelector('#jump a[href="#sources"]');
+    if(jumpSrc) jumpSrc.addEventListener('click',()=>{ if(mq.matches&&!srcSec.classList.contains('show-all')) b.click(); });
+  }
 })();
 
 // init
