@@ -452,7 +452,7 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
     </a>
     <div class="tb-stats">
       <span class="tb-chip"><i class="tb-dot" aria-hidden="true"></i>Live</span>
-      <span class="tb-chip" id="tbOutlets">26 outlets</span>
+      <span class="tb-chip" id="tbOutlets">25 outlets</span>
       <span class="tb-chip" id="tbOwners">18 owners</span>
       <span class="tb-clock" id="tbClock" title="Local time">--:--:--</span>
     </div>
@@ -602,7 +602,6 @@ const DATA=[
 {name:"New Straits Times",tag:"gov",type:"Broadsheet",lang:"EN",lean:.15,F:68,T:50,B:42,R:55,owner:"Media Prima Berhad.",evid:"Historically UMNO-linked via founding shareholders; now GLIC-majority owned (Media Prima); content analyses found consistent pro-BN framing during BN rule.",focus:"English establishment daily — politics, business.",deep:"Readable establishment journalism; treat analysis pieces as opinion."},
 {name:"The Star",tag:"gov",type:"Daily/online",lang:"EN",lean:.30,F:75,T:70,B:50,R:65,owner:"Star Media Group — ~42% MCA-owned (Huaren Holdings, Bursa filing).",evid:"Party shareholding disclosed in annual reports; suspended 2015 over Islamic statehood debate coverage.",focus:"Largest English daily — urban, education, business.",deep:"Generally factual, centrist-establishment; decent trust for non-political news."},
 {name:"TV3",tag:"gov",type:"Free-to-air TV",lang:"BM",lean:.14,F:65,T:50,B:40,R:50,owner:"Media Prima Berhad.",evid:"Owned by GLIC-majority Media Prima (EPF, PNB, KWAP); election-time content analyses (UM, Merdeka Center) documented lopsided pro-BN bulletin airtime pre-2018.",focus:"Prime-time Malay news & entertainment.",deep:"Entertainment fine; political bulletins historically partisan."},
-{name:"Astro Awani",tag:"gov",type:"24h news channel",lang:"BM/EN",lean:.35,F:78,T:60,B:60,R:72,owner:"Astro Malaysia Holdings — Ananda Krishnan's Usaha Tegas.",evid:"Tycoon-owned, establishment-safe; no party ties documented; high Reuters Institute reach & trust.",focus:"Rolling news, current affairs.",deep:"Solid professional newsroom; soft on power rather than partisan."},
 {name:"RTM",tag:"gov",type:"State broadcaster",lang:"Multi",lean:.05,F:72,T:90,B:55,R:60,owner:"Government of Malaysia — Ministry of Communications.",evid:"Fully state-owned; election observers documented minimal opposition access historically.",focus:"Official announcements, national events.",deep:"Reliable for official statements; framing follows government line."},
 {name:"Media Prima TV (ntv7/8TV/TV9)",tag:"gov",type:"Commercial TV",lang:"Multi",lean:.25,F:70,T:55,B:60,R:60,owner:"Media Prima Berhad.",evid:"PPPA/CMA licensing regime structurally pressures compliance regardless of ownership.",focus:"Entertainment-led; news bulletins secondary.",deep:"Light news content; fine for general news."},
 {name:"Malaysiakini",tag:"ind",type:"Online portal",lang:"BM/EN/CN/TM",lean:.82,F:82,T:85,B:45,R:88,owner:"Mkini Dotcom — independent, founded by Steven Gan & Premesh Chandran (1999).",evid:"Raided, fined RM500k (2021), sued by government figures; won landmark Federal Court case 2001; punished by every coalition — adversarial, not party-aligned.",focus:"Investigative & political news — corruption, governance.",deep:"Strong factual core with reformist framing; MBFC rates left-center bias, high factual. Among most trusted per Reuters Institute."},
@@ -1064,7 +1063,7 @@ function renderSens(){
   });
   stats.sort((a,b)=>b.cur-a.cur);
   document.getElementById('sens').innerHTML=stats.map(s=>{
-    const M=26;
+    const M=stats.length;
     const l=(s.r10-1)/M*100, w=Math.max((s.r90-s.r10)/M*100,1.2), d=(s.rankCur-1)/M*100;
     const spread=s.r90-s.r10;
     return `<div class="row"><div class="nm">${s.name.split(' (')[0]}<small>rank stability: ${spread<=3?'▮▮▮ high':spread<=8?'▮▮ medium':'▮ low'} — finishes between #${s.r10}–#${s.r90}</small></div>

@@ -12,7 +12,7 @@ Live site: **https://moistmalone76.github.io/malaysia-media-map/**
 
 ## What it is
 
-Malaysia Media Map puts 26 Malaysian news outlets on one page. For each one it shows:
+Malaysia Media Map puts 25 Malaysian news outlets on one page. For each one it shows:
 
 - who owns it (18 owners and the outlets they control),
 - a four-axis trust score you can re-weight yourself,
@@ -38,7 +38,7 @@ Drag the four sliders and every score, chart and ranking on the page recalculate
 
 - **Trust Model** — the formula above, with sliders, a radar chart and a callout that explains why leaning and factuality are separate.
 - **Versus Arena** — pick any two outlets and compare them head to head, with a delta and a note on what drives the gap.
-- **Leaderboard** — 26 cards in a grid, sortable and searchable, with HIGH / MID / LOW tiers. Click a card to open its evidence dossier.
+- **Leaderboard** — 25 cards in a grid, sortable and searchable, with HIGH / MID / LOW tiers. Click a card to open its evidence dossier.
 - **Ownership tree** — 18 owners and the 31 outlet cards they control, with lines drawn between an owner and their outlets. Click an owner to pin it.
 - **Rank-Flip Explorer** — for close pairs, the smallest weight change that would flip the ranking.
 - **Sensitivity Analysis** — 600 Monte-Carlo re-weightings (Dirichlet sampling) around your current slider settings, showing how stable each rank is.
@@ -91,7 +91,7 @@ malaysia-media-map/
 
 ## Data and notes
 
-- 26 outlets, 18 owners.
+- 25 outlets, 18 owners.
 - Scores are point-in-time estimates for discussion and learning. They are not a survey result.
 - Every leaning call traces to documented evidence (Bursa filings, court records, MCMC actions, media research). See the Sources section in the page.
 - Owner photos come from the IkatTepiNews app and are not changed here.
