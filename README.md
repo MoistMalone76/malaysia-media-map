@@ -58,6 +58,15 @@ Drag the four sliders and every score, chart and ranking on the page recalculate
 | **Rank-Flip Explorer**<br>![Flip](screenshots/05-rank-flip-explorer.png) | **Sensitivity Analysis**<br>![Sensitivity](screenshots/06-sensitivity-analysis.png) |
 | **Sources and methodology**<br>![Sources](screenshots/07-sources-methodology.png) | |
 
+## On a phone
+
+On screens 640 px wide or less the page folds: 6 of 18 owners, 6 of 31 outlets and 1 of 4 source groups stay open, with **Show more** buttons for the rest. The jump chips move into the top bar.
+
+| | |
+|---|---|
+| **Jump chips**<br>![Jump chips](screenshots/08-phone-jump-chips.png) | **Owners folded**<br>![Owners folded](screenshots/09-phone-owners-folded.png) |
+| **Outlets folded**<br>![Outlets folded](screenshots/10-phone-outlets-folded.png) | **Sources folded**<br>![Sources folded](screenshots/11-phone-sources-folded.png) |
+
 ## Run it
 
 Open `index.html` in any browser. No build step, no server, no dependencies.
