@@ -404,6 +404,16 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
  .row-card.open .card-main{height:auto;display:block}
  .row-card.open .card-owner{margin-top:0}
 }
+/* BACK TO TOP */
+.to-top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(56,189,248,.45);background:var(--panel2);color:var(--cool);
+  font:800 1.15rem var(--mono);line-height:1;cursor:pointer;box-shadow:var(--shadow);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,border-color .2s,background .2s;
+  touch-action:manipulation}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--cool);background:var(--card)}
+.to-top:active{transform:scale(.94)}
+@media(max-width:640px){.to-top{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -550,6 +560,8 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
   Malaysia's media environment is constrained by PPPA 1984, the Sedition Act and the Communications &amp; Multimedia Act; all outlets self-censor to some degree.
 </footer>
 </div>
+
+<button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 
@@ -1211,6 +1223,22 @@ outletEls.forEach((el,ix)=>{
   addEventListener('scroll',()=>{ if(rafId) return; rafId=requestAnimationFrame(()=>{ rafId=0; update(); }); },{passive:true});
   addEventListener('resize',update);
   nav.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a) setTimeout(update,60); });
+  update();
+})();
+
+// ============ BACK TO TOP ============
+(function(){
+  const btn=document.getElementById('toTop'); if(!btn) return;
+  let rafId=0;
+  function update(){
+    const y=window.scrollY;
+    btn.classList.toggle('show',y>600);
+  }
+  addEventListener('scroll',()=>{ if(rafId) return; rafId=requestAnimationFrame(()=>{ rafId=0; update(); }); },{passive:true});
+  btn.addEventListener('click',()=>{
+    const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
   update();
 })();
 
