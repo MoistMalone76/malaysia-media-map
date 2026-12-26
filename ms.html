@@ -468,9 +468,11 @@ body[data-theme="light"] .status.low{color:#b91c1c;border-color:rgba(185,28,28,.
 .lang-switch a:hover:not(.active){color:var(--txt);background:var(--panel)}
 @media(max-width:640px){.lang-switch{padding:2px;gap:1px}.lang-switch a{padding:2px 7px;font-size:.58rem}}
 /* SOURCE LINKS */
-.src-links{margin-top:8px;font-size:.72rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.src-link{color:var(--cool);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;background:var(--card);font-weight:600}
-.src-link:hover{border-color:var(--cool)}
+.src-links{margin-top:10px;font-size:.72rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px;align-items:center;line-height:1.4}
+.src-link{color:var(--cool);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:3px 9px;background:var(--card);font-weight:600;transition:.15s}
+.src-link:hover{border-color:var(--cool);background:var(--panel)}
+.src-card li:target{background:var(--panel2);border-radius:6px;animation:srcflash 1.6s ease}
+@keyframes srcflash{0%{background:rgba(56,189,248,.25)}100%{background:var(--panel2)}}
 /* THEME SWITCH (top bar) */
 .theme-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:999px;background:var(--card);margin-left:6px;flex:0 0 auto}
 .theme-switch .theme-btn{padding:3px 8px;border:0;background:transparent;border-radius:999px;font:600 .62rem var(--mono);color:var(--dim);display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:.2s}
@@ -593,30 +595,30 @@ body[data-theme="light"] .status.low{color:#b91c1c;border-color:rgba(185,28,28,.
   <p class="sec-sub">Setiap panggilan kecenderungan menjejaki bukti didokumenkan. Skor ialah anggaran editorial yang dimaklumkan oleh sumber ini.</p>
   <div class="src-grid">
     <div class="src-card" id="src-own"><h4>🏛️ Rekod pemilikan</h4><ul>
-      <li>Pemfailan Bursa Malaysia — Star Media Group (MCA/Huaren ~42%), pemegang saham institusi Media Prima (EPF, PNB, KWAP), Media Chinese International</li>
-      <li>Pendaftaran syarikat SSM — Mkini Dotcom, Redberry Media, Kumpulan KTS, Kumpulan Albukhary</li>
-      <li>Akta Bernama 1967 — perkhidmatan wayar kerajaan berkanun</li>
-      <li>Rekod lesen PPPA 1984 — permit mencetak Kementerian Dalam Negeri</li>
+      <li id="src-own-bursa">Pemfailan Bursa Malaysia — Star Media Group (MCA/Huaren ~42%), pemegang saham institusi Media Prima (EPF, PNB, KWAP), Media Chinese International</li>
+      <li id="src-own-ssm">Pendaftaran syarikat SSM — Mkini Dotcom, Redberry Media, Kumpulan KTS, Kumpulan Albukhary</li>
+      <li id="src-own-bernama">Akta Bernama 1967 — perkhidmatan wayar kerajaan berkanun</li>
+      <li id="src-own-pppa">Rekod lesen PPPA 1984 — permit mencetak Kementerian Dalam Negeri</li>
     </ul></div>
     <div class="src-card" id="src-court"><h4>⚖️ Rekod mahkamah &amp; kawal selia</h4><ul>
-      <li>Mahkamah Persekutuan 2001 — keputusan hak menerbit Malaysiakini; denda penghinaan RM500k 2021</li>
-      <li>Penggantungan Kementerian Dalam Negeri 2015 — penerbitan The Edge (pelaporan 1MDB)</li>
-      <li>Penghakiman fitnah Utusan — Lim Guan Eng, Anwar Ibrahim</li>
-      <li>Pemfailan perampasan 1MDB DOJ AS — mengesahkan dokumen Sarawak Report / The Edge</li>
-      <li>Tindakan MCMC terhadap portal &amp; agregator sejajar PN (2022–2024)</li>
+      <li id="src-court-federal">Mahkamah Persekutuan 2001 — keputusan hak menerbit Malaysiakini; denda penghinaan RM500k 2021</li>
+      <li id="src-court-suspension">Penggantungan Kementerian Dalam Negeri 2015 — penerbitan The Edge (pelaporan 1MDB)</li>
+      <li id="src-court-utusan">Penghakiman fitnah Utusan — Lim Guan Eng, Anwar Ibrahim</li>
+      <li id="src-court-doj">Pemfailan perampasan 1MDB DOJ AS — mengesahkan dokumen Sarawak Report / The Edge</li>
+      <li id="src-court-mcmc">Tindakan MCMC terhadap portal &amp; agregator sejajar PN (2022–2024)</li>
     </ul></div>
     <div class="src-card" id="src-research"><h4>📊 Penyelidikan media</h4><ul>
-      <li>Laporan Berita Digital Institut Reuters (2020–2025) — kedudukan amanah &amp; capaian Malaysia</li>
-      <li>Indeks Kebebasan Akhbar Sedunia RSF — trajektori Malaysia</li>
-      <li>Media Bias/Fact Check — Malaysiakini, The Star, NST</li>
-      <li>Analisis kandungan liputan pilihan raya UM (PRU13–PRU15), pemantauan Merdeka Center, laporan CIJ</li>
+      <li id="src-research-reuters">Laporan Berita Digital Institut Reuters (2020–2025) — kedudukan amanah &amp; capaian Malaysia</li>
+      <li id="src-research-rsf">Indeks Kebebasan Akhbar Sedunia RSF — trajektori Malaysia</li>
+      <li id="src-research-mbfc">Media Bias/Fact Check — Malaysiakini, The Star, NST</li>
+      <li id="src-research-um">Analisis kandungan liputan pilihan raya UM (PRU13–PRU15), pemantauan Merdeka Center, laporan CIJ</li>
     </ul></div>
     <div class="src-card" id="src-model"><h4>📏 Input model</h4><ul>
-      <li><b>F</b> Kefaktualan — disiplin sumber, pembetulan, pelaporan diuji mahkamah</li>
-      <li><b>T</b> Ketelusan pemilikan — pendedahan vs struktur legap</li>
-      <li><b>B</b> Keseimbangan — songsang beban pendapat/advokasi</li>
-      <li><b>R</b> Rekod prestasi — kebebasan di bawah tekanan (serbuan, saman, ancaman lesen)</li>
-      <li>Skor ialah anggaran pada satu masa; penjajaran semula politik (2018, 2020, 2022) mengubah beberapa media</li>
+      <li id="src-model-f"><b>F</b> Kefaktualan — disiplin sumber, pembetulan, pelaporan diuji mahkamah</li>
+      <li id="src-model-t"><b>T</b> Ketelusan pemilikan — pendedahan vs struktur legap</li>
+      <li id="src-model-b"><b>B</b> Keseimbangan — songsang beban pendapat/advokasi</li>
+      <li id="src-model-r"><b>R</b> Rekod prestasi — kebebasan di bawah tekanan (serbuan, saman, ancaman lesen)</li>
+      <li id="src-model-note">Skor ialah anggaran pada satu masa; penjajaran semula politik (2018, 2020, 2022) mengubah beberapa media</li>
     </ul></div>
   </div>
 </section>
@@ -663,18 +665,43 @@ const DATA=[
 ];
 
 // ============ SOURCE LINKS PER CLAIM ============
-const SRC_META={own:{id:'src-own',label:'Rekod pemilikan'},court:{id:'src-court',label:'Mahkamah & kawal selia'},research:{id:'src-research',label:'Penyelidikan media'},model:{id:'src-model',label:'Input model'}};
-function srcKeysForText(t){
-  const s=new Set(['own']);
+const SRC_LABELS={
+ 'src-own-bursa':'Pemfailan Bursa','src-own-ssm':'Rekod SSM','src-own-bernama':'Akta Bernama','src-own-pppa':'Lesen PPPA',
+ 'src-court-federal':'Mahkamah Persekutuan','src-court-suspension':'Penggantungan 2015','src-court-utusan':'Penghakiman Utusan','src-court-doj':'DOJ AS 1MDB','src-court-mcmc':'Tindakan MCMC',
+ 'src-research-reuters':'Laporan Reuters','src-research-rsf':'Indeks RSF','src-research-mbfc':'MBFC','src-research-um':'Kajian UM',
+ 'src-model':'Input model'
+};
+function srcIdsForText(t){
+  const s=new Set();
   const x=(t||'').toLowerCase();
-  if(/court|suit|federal court|mcmc|suspension|fined|defamation|contempt|forfeit/.test(x))s.add('court');
-  if(/reuters|rsf|mbfc|merdeka|cij|study|analysis|content analysis|monitor/.test(x))s.add('research');
+  if(/bursa|mca|huaren|epf|pnb|kwap|media prima|star media|media chinese|tiong/.test(x))s.add('src-own-bursa');
+  if(/mkini|redberry|kts|albukhary|karangkraf|sinar/.test(x))s.add('src-own-ssm');
+  if(/bernama|act of parliament|statutory/.test(x))s.add('src-own-bernama');
+  if(/pppa|printing permit/.test(x))s.add('src-own-pppa');
+  if(![...s].some(k=>k.startsWith('src-own-'))){
+    if(/government|ministry|state|official wire/.test(x))s.add('src-own-bernama');else s.add('src-own-ssm');
+  }
+  if(/federal court|right.to.publish|contempt|rm500k/.test(x))s.add('src-court-federal');
+  if(/suspend|the edge.*1mdb|1mdb.*reporting/.test(x))s.add('src-court-suspension');
+  if(/defamation|utusan|lim guan eng|anwar/.test(x))s.add('src-court-utusan');
+  if(/doj|forfeit/.test(x))s.add('src-court-doj');
+  if(/mcmc/.test(x))s.add('src-court-mcmc');
+  if(/sarawak report/.test(x)&&/doj|forfeit|validat/.test(x))s.add('src-court-doj');
+  if(/court|suit|fined|suspend|defamation|contempt|forfeit|mcmc/.test(x)){
+    if(![...s].some(k=>k.startsWith('src-court-'))){
+      if(/mcmc/.test(x))s.add('src-court-mcmc');else s.add('src-court-federal');
+    }
+  }
+  if(/reuters/.test(x))s.add('src-research-reuters');
+  if(/rsf|world press freedom/.test(x))s.add('src-research-rsf');
+  if(/mbfc|media bias|fact check/.test(x))s.add('src-research-mbfc');
+  if(/merdeka|cij|content analys|monitor|study|analysis|election.coverage/.test(x))s.add('src-research-um');
   return s;
 }
 function srcLinks(keys){
-  return [...(keys||[])].map(k=>`<a class="src-link" href="#${SRC_META[k].id}">${SRC_META[k].label}</a>`).join('');
+  return [...(keys||[])].map(k=>`<a class="src-link" href="#${k}">${SRC_LABELS[k]||k}</a>`).join('');
 }
-DATA.forEach(d=>{const s=srcKeysForText((d.owner||'')+' '+(d.evid||''));s.add('model');d.src=[...s];});
+DATA.forEach(d=>{const s=srcIdsForText((d.owner||'')+' '+(d.evid||''));s.add('src-model');d.src=[...s];});
 
 // ============ TRUST MODEL ============
 // Skor Amanah = w1*F + w2*T + w3*B + w4*R  (weights normalised)
@@ -977,7 +1004,7 @@ window.uploadOwnerPhoto=(i)=>{
   };
   inp.click();
 };
-TREE.forEach(t=>{ if(!t.src) t.src=[...srcKeysForText((t.role||'')+' '+(t.note||''))]; });
+TREE.forEach(t=>{ if(!t.src) t.src=[...srcIdsForText((t.role||'')+' '+(t.note||'')+' '+(t.org||'')+' '+(t.name||''))]; });
 TREE.forEach((t,i)=>{
   const n=document.createElement('div');n.className='tnode owner-chip';n.setAttribute('role','button');n.setAttribute('tabindex','0');n.setAttribute('aria-pressed','false');
   const img=ownerPhotoHTML(t,i);
@@ -1349,6 +1376,20 @@ outletEls.forEach((el,ix)=>{
     const jumpSrc=document.querySelector('#jump a[href="#sources"]');
     if(jumpSrc) jumpSrc.addEventListener('click',()=>{ if(mq.matches&&!srcSec.classList.contains('show-all')) b.click(); });
   }
+})();
+
+// ============ SOURCE LINK CLICK: expand phone fold + scroll ============
+(function(){
+  const mq=window.matchMedia?window.matchMedia('(max-width:640px)'): {matches:false};
+  document.addEventListener('click',function(e){
+    const a=e.target&&e.target.closest?e.target.closest('.src-link'):null;
+    if(!a)return;
+    const srcSec=document.getElementById('sources');
+    const btn=srcSec&&srcSec.querySelector('.fold-btn.src-more');
+    if(btn&&mq.matches&&!srcSec.classList.contains('show-all'))btn.click();
+    const id=(a.getAttribute('href')||'').replace(/^#/,'');
+    if(id){setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({block:'start',behavior:'smooth'});},60);}
+  });
 })();
 
 // init
