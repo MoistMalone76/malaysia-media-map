@@ -428,6 +428,19 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
  .fold-btn:hover,.fold-btn:active{border-color:var(--cool);background:var(--panel2)}
  #sources .src-grid{margin-bottom:14px}
 }
+/* COMPACT HEADER FOR 641-900 PX: keep the brand row on one line */
+@media(min-width:641px) and (max-width:900px){
+ .topbar-inner{padding:7px 16px;gap:8px;flex-wrap:nowrap}
+ .brand{gap:8px;min-width:0}
+ .brand-mark{width:30px;height:30px;font-size:.95rem;border-radius:9px}
+ .brand-txt b{font-size:.84rem;white-space:nowrap}
+ .brand-txt small{display:none}
+ .tb-stats{gap:5px;flex-wrap:nowrap}
+ .tb-chip{font-size:.6rem;padding:4px 7px;gap:4px}
+ .tb-clock{font-size:.66rem;padding:4px 7px}
+ .jump{padding:3px 16px 6px;gap:2px}
+ .jump a{padding:2px 9px;font-size:.64rem}
+}
 </style>
 </head>
 <body>
