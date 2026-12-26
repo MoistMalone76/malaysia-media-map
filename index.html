@@ -276,12 +276,128 @@ body{
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:.82rem;text-align:center;line-height:1.8}
 .search{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:.9rem;outline:none;width:200px;transition:all .25s}
 .search:focus{border-color:var(--cool)}
+/* ===== VISUAL UPGRADE: live top bar, hero FX, section accents, card-grid leaderboard ===== */
+/* TOP BAR */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(7,11,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body[data-theme="midnight"] .topbar{background:rgba(0,0,0,.88)}
+.topbar-inner{max-width:1340px;margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);min-height:34px}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:900 1.05rem var(--mono);color:#06121c;background:linear-gradient(135deg,#38bdf8,#a78bfa);box-shadow:0 0 18px rgba(56,189,248,.35);flex-shrink:0}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:.92rem;letter-spacing:.2px}
+.brand-txt small{font-size:.62rem;color:var(--dim);font-family:var(--mono);letter-spacing:.4px}
+.tb-stats{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-chip{display:inline-flex;align-items:center;gap:6px;font:600 .68rem var(--mono);letter-spacing:.4px;color:var(--dim);border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:5px 10px;white-space:nowrap}
+.tb-chip b{color:var(--txt)}
+.tb-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.tb-clock{font:700 .76rem var(--mono);color:var(--cool);letter-spacing:.5px;padding:5px 10px;border:1px solid rgba(56,189,248,.35);border-radius:99px;background:rgba(56,189,248,.08);white-space:nowrap}
+.tb-alerts{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 22px;border-bottom:1px solid var(--line);background:rgba(14,21,29,.55)}
+body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
+.tb-att{font:800 .62rem var(--mono);letter-spacing:1.2px;color:#fbbf24}
+.tb-al{padding:3px 10px;border-radius:99px;border:1px solid;font-size:.68rem;line-height:1.45}
+.tb-al b{color:var(--txt);font-weight:700}
+.tb-al-warn{color:#fbbf24;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.tb-al-red{color:#f87171;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+.tb-al-blue{color:#60a5fa;border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.08)}
+
+/* HERO FX */
+.hero{position:relative;overflow:hidden}
+#heroFx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*:not(#heroFx){position:relative;z-index:1}
+.hero h1 em{background:linear-gradient(90deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#38bdf8}
+
+/* SECTION ACCENTS */
+.acc-cyan{--sec:#38bdf8;--secbg:rgba(56,189,248,.12);--secbr:rgba(56,189,248,.42)}
+.acc-green{--sec:#4ade80;--secbg:rgba(74,222,128,.12);--secbr:rgba(74,222,128,.42)}
+.acc-gold{--sec:#fbbf24;--secbg:rgba(251,191,36,.12);--secbr:rgba(251,191,36,.42)}
+.acc-violet{--sec:#a78bfa;--secbg:rgba(167,139,250,.12);--secbr:rgba(167,139,250,.42)}
+.acc-blue{--sec:#60a5fa;--secbg:rgba(96,165,250,.12);--secbr:rgba(96,165,250,.42)}
+.sec-title::before{display:none}
+.sec-ico{display:inline-flex;align-items:center;justify-content:center;width:1.75em;height:1.75em;border-radius:11px;background:var(--secbg,rgba(56,189,248,.12));border:1px solid var(--secbr,rgba(56,189,248,.42));font-size:.8em;margin-right:.5em;vertical-align:-.42em;box-shadow:0 0 18px var(--secbg,rgba(56,189,248,.12));line-height:1}
+.sec-sub{color:#9db0c2}
+.model{border-top:3px solid #fbbf24}
+.model h2 .sec-ico{vertical-align:-.3em;font-size:.85em}
+.sens{border-top:3px solid #38bdf8}
+.flip-card{border-top:3px solid #a78bfa}
+.src-card{--accent:#60a5fa;border-top:3px solid var(--accent)}
+.src-card:nth-child(4n+2){--accent:#fbbf24}
+.src-card:nth-child(4n+3){--accent:#38bdf8}
+.src-card:nth-child(4n+4){--accent:#a78bfa}
+.src-card h4{color:var(--txt)}
+.search{width:min(320px,86vw)}
+.search:focus{border-color:var(--cool);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+
+/* LEADERBOARD CARD GRID */
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:start}
+.row-card{--tier:#38bdf8;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-top:3px solid var(--tier);border-radius:14px;cursor:pointer;overflow:hidden;text-align:left;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .4s,box-shadow .25s,border-color .25s}
+.row-card:hover{border-color:var(--line2);border-top-color:var(--tier);box-shadow:var(--shadow);transform:translateY(-3px)}
+.row-card.tier-high{--tier:#22c55e}
+.row-card.tier-mid{--tier:#fbbf24}
+.row-card.tier-low{--tier:#f87171}
+.card-main{padding:14px 16px 15px}
+.card-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.card-top .rank{background:var(--track);border:1px solid var(--line2);border-radius:7px;padding:2px 7px;font:700 .7rem var(--mono);color:var(--txt)}
+.status{font:800 .58rem var(--mono);letter-spacing:.7px;padding:3px 8px;border-radius:99px;border:1px solid;white-space:nowrap}
+.status.high{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12)}
+.status.mid{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
+.status.low{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+.card-top .r-align{margin-left:0}
+.card-top .chev{margin-left:auto;color:var(--dim);font-size:.72rem;transition:transform .3s}
+.row-card.open .chev{transform:rotate(180deg)}
+.row-card h3.nm{font-size:.98rem;font-weight:800;line-height:1.25;margin-bottom:3px;color:var(--txt)}
+.card-meta{font-size:.68rem;color:var(--dim);margin-bottom:12px}
+.card-score{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.score-big{font:800 2.15rem/1 var(--mono);letter-spacing:-1.5px;color:var(--tier);white-space:nowrap}
+.score-big small{font-size:.6rem;color:var(--dim2);font-weight:400;letter-spacing:0;margin-left:2px}
+.card-bars{flex:1;display:grid;gap:5px;min-width:0}
+.cbar{display:grid;grid-template-columns:12px 1fr 22px;gap:6px;align-items:center;font:600 .62rem var(--mono);color:var(--dim)}
+.cbar .mini{height:5px;border-radius:99px;background:var(--track);overflow:hidden}
+.cbar .mini i{display:block;height:100%;border-radius:99px}
+.cbar b{color:var(--txt);font-weight:700;text-align:right}
+.card-owner{font-size:.68rem;color:var(--dim);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-owner b{color:var(--txt);font-weight:600}
+.row-card .row-body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1),padding .3s}
+.row-card.open{grid-column:1/-1;cursor:default;box-shadow:var(--shadow)}
+.row-card.open:hover{transform:none}
+.row-card.open .card-owner{-webkit-line-clamp:unset}
+.row-card.open .row-body{max-height:1400px;padding-top:14px;padding-bottom:16px;border-top:1px solid var(--line)}
+
+@media(max-width:640px){
+ .topbar-inner{padding:8px 14px;gap:8px}
+ .brand-txt small{display:none}
+ .tb-stats .tb-chip{display:none}
+ .tb-clock{font-size:.7rem}
+ .tb-alerts{padding:8px 12px;justify-content:flex-start}
+ .deck{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Malaysia Media Map - back to top">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-txt"><b>Malaysia Media Map</b><small>Who owns your news? · IkatTepiNews Trust Engine</small></span>
+    </a>
+    <div class="tb-stats">
+      <span class="tb-chip"><i class="tb-dot" aria-hidden="true"></i>Live</span>
+      <span class="tb-chip" id="tbOutlets">26 outlets</span>
+      <span class="tb-chip" id="tbOwners">18 owners</span>
+      <span class="tb-clock" id="tbClock" title="Local time">--:--:--</span>
+    </div>
+  </div>
+</header>
+<div class="tb-alerts" aria-label="Context notes">
+  <span class="tb-att">⚠ CONTEXT</span>
+  <span class="tb-al tb-al-warn"><b>The Edge</b> suspended 2015 over 1MDB — later vindicated by DOJ</span>
+  <span class="tb-al tb-al-red"><b>Malaysiakini</b> fined RM500k in 2021 over reader comments</span>
+  <span class="tb-al tb-al-blue"><b>MCA</b> owns ~42% of The Star (Bursa filing)</span>
+</div>
+<div class="wrap" id="top">
 
 <section class="hero">
+  <canvas id="heroFx" aria-hidden="true"></canvas>
   <div class="eyebrow">IkatTepiNews Trust Engine Overview</div>
   <h1>WHO OWNS <em>YOUR NEWS?</em></h1>
   <p>Who owns Malaysia's news — and how much can you trust it? A data-driven verifier for every major Malaysian news agency: documented ownership, political leaning evidence, and a transparent mathematical trust model you can re-weight yourself.</p>
@@ -296,7 +412,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-siz
 
 <!-- TRUST MODEL -->
 <div class="model" id="model">
-  <h2>🧮 The Trust Model <span class="fx">v1.0</span></h2>
+  <h2><span class="sec-ico acc-gold" aria-hidden="true">🧮</span>The Trust Model <span class="fx">v1.0</span></h2>
   <div class="sub">Trust Score (0–100) combines four documented signals — each shown as an axis on the Attribute Chart below. Drag the weights and every score, chart and ranking on this page recalculates live.</div>
   <div class="model-main">
     <div id="modelChart"></div>
@@ -311,7 +427,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-siz
 
 <!-- VERSUS ARENA -->
 <section id="arena">
-  <h2 class="sec-title">⚔️ Versus Arena</h2>
+  <h2 class="sec-title acc-cyan"><span class="sec-ico" aria-hidden="true">⚔️</span>Versus Arena</h2>
   <p class="sec-sub">The main event. Pick two outlets — the model scores them head-to-head.</p>
   <div class="arena-pick" id="arenaPick"></div>
   <div class="fighter-pool" id="pool"></div>
@@ -320,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-siz
 
 <!-- TREE -->
 <section id="treeSection">
-  <h2 class="sec-title">🌳 Who Owns What</h2>
+  <h2 class="sec-title acc-green"><span class="sec-ico" aria-hidden="true">🌳</span>Who Owns What</h2>
   <p class="sec-sub">Each owner is scored on four signals — Factuality, Transparency, Balance and Track record — weighted into one Trust Score. Click an owner to trace the news they control. Outlets marked “2 owners” are jointly held — all their lines light together.</p>
   <div id="treeWrap">
     <svg id="treeLines"></svg>
@@ -333,8 +449,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-siz
 
 <!-- DECK -->
 <section id="deck">
-  <h2 class="sec-title">🗂️ The Leaderboard</h2>
-  <p class="sec-sub">Cards reorder live by any metric — click a header to sort. Click a row to expand the evidence dossier.</p>
+  <h2 class="sec-title acc-gold"><span class="sec-ico" aria-hidden="true">🗂️</span>The Leaderboard</h2>
+  <p class="sec-sub">Live cards — reorder by any metric with the sort chips, filter with the search box, and click a card to open its evidence dossier.</p>
   <div class="deck-controls" id="deckControls"></div>
   <div style="text-align:center;margin-bottom:18px"><label for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search outlets</label><input class="search" id="search" type="search" placeholder="🔍 Search outlet…"></div>
   <div class="deck" id="deckList"></div>
@@ -342,21 +458,21 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-siz
 
 <!-- RANK-FLIP EXPLORER -->
 <section id="flipSection">
-  <h2 class="sec-title">🔄 Rank-Flip Explorer</h2>
+  <h2 class="sec-title acc-violet"><span class="sec-ico" aria-hidden="true">🔄</span>Rank-Flip Explorer</h2>
   <p class="sec-sub">What would it take for the challenger to beat the leader? For every close pair, we solve for the smallest weight change that flips the ranking.</p>
   <div id="flip"></div>
 </section>
 
 <!-- SENSITIVITY -->
 <section id="sensSection" style="display:none">
-  <h2 class="sec-title">📈 Sensitivity Analysis</h2>
+  <h2 class="sec-title acc-cyan"><span class="sec-ico" aria-hidden="true">📈</span>Sensitivity Analysis</h2>
   <p class="sec-sub">How stable is each outlet's <b>rank</b>? We Monte-Carlo plausible re-weightings around your current slider settings (Dirichlet sampling, 600 draws). The band shows where each outlet finishes (10th–90th percentile of rank, left = #1); the dot is its current rank. Narrow band = position is robust; wide band = its ranking depends on your weights. Drag sliders to re-sample live.</p>
   <div class="sens" id="sens"></div>
 </section>
 
 <!-- SOURCES -->
 <section>
-  <h2 class="sec-title">📚 Sources &amp; Methodology</h2>
+  <h2 class="sec-title acc-blue"><span class="sec-ico" aria-hidden="true">📚</span>Sources &amp; Methodology</h2>
   <p class="sec-sub">Every leaning call traces to documented evidence. Scores are editorial estimates informed by these sources.</p>
   <div class="src-grid">
     <div class="src-card"><h4>🏛️ Ownership records</h4><ul>
@@ -593,16 +709,23 @@ function renderDeck(){
   const list=document.getElementById('deckList');
   list.innerHTML=rows.map((d,ri)=>{
     const [al,ac]=alignChip(d.tag);
-    return `<div class="row-card" role="button" tabindex="0" aria-expanded="false" data-i="${d.i}" style="transition-delay:${ri*18}ms">
-     <div class="row-head">
-      <div class="rank">${ri+1}</div>
-      <div class="nm">${d.name}<small>${d.type} · ${d.lang}</small></div>
-      <div class="hide-m"><span class="r-align ${ac}">${al}</span></div>
-      <div class="cell hide-m">F ${d.F}<div class="mini"><i style="width:${d.F}%;background:#4ade80"></i></div></div>
-      <div class="cell hide-m">B ${d.B}<div class="mini"><i style="width:${d.B}%;background:#fb923c"></i></div></div>
-      <div class="cell hide-m">R ${d.R}<div class="mini"><i style="width:${d.R}%;background:#c084fc"></i></div></div>
-      <div class="score" style="color:${d.score>=70?'#4ade80':d.score>=50?'#fb923c':'#f43f5e'}">${d.score}</div>
-      <div class="chev">▼</div>
+    const tier=d.score>=70?['high','HIGH']:d.score>=50?['mid','MID']:['low','LOW'];
+    const bar=(k,lbl,c)=>`<div class="cbar" title="${lbl}"><span>${k}</span><div class="mini"><i style="width:${d[k]}%;background:${c}"></i></div><b>${d[k]}</b></div>`;
+    return `<div class="row-card tier-${tier[0]}" role="button" tabindex="0" aria-expanded="false" data-i="${d.i}" style="transition-delay:${Math.min(ri,15)*18}ms">
+     <div class="card-main">
+      <div class="card-top">
+       <span class="rank">#${ri+1}</span>
+       <span class="status ${tier[0]}">${tier[1]}</span>
+       <span class="r-align ${ac}">${al}</span>
+       <span class="chev" aria-hidden="true">▾</span>
+      </div>
+      <h3 class="nm">${d.name}</h3>
+      <div class="card-meta">${d.type} · ${d.lang}</div>
+      <div class="card-score">
+        <div class="score-big">${d.score}<small>/100 trust</small></div>
+        <div class="card-bars">${bar('F','Factuality','#4ade80')}${bar('T','Ownership transparency','#38bdf8')}${bar('B','Balance','#fb923c')}${bar('R','Track record','#c084fc')}</div>
+      </div>
+      <div class="card-owner"><b>Owner:</b> ${d.owner}</div>
      </div>
      <div class="row-body">
       <div class="cols">
@@ -624,14 +747,16 @@ function renderDeck(){
   list.querySelectorAll('.row-card').forEach(c=>{
     c.addEventListener('click',e=>{
       if(e.target.closest('.row-body'))return;
+      list.querySelectorAll('.row-card.open').forEach(o=>{if(o!==c){o.classList.remove('open');o.setAttribute('aria-expanded','false');}});
       const open=c.classList.toggle('open');
       c.setAttribute('aria-expanded',String(open));
+      if(open) setTimeout(()=>c.scrollIntoView({block:'nearest',behavior:'smooth'}),60);
     });
   });
   // stagger reveal
   requestAnimationFrame(()=>list.querySelectorAll('.row-card').forEach((c,i)=>{
     c.style.opacity=0;c.style.transform='translateY(14px)';
-    setTimeout(()=>{c.style.opacity=1;c.style.transform='none';},i*30);
+    setTimeout(()=>{c.style.opacity=1;c.style.transform='';},Math.min(i,16)*30);
   }));
 }
 document.getElementById('search').addEventListener('input',renderDeck);
@@ -949,6 +1074,78 @@ outletEls.forEach((el,ix)=>{
   el.addEventListener('focus',()=>{if(pinned===null)highlightOutlet(ix);});
   el.addEventListener('blur',()=>{if(pinned===null)highlight(null,false);});
 });
+
+// ============ LIVE TOP BAR ============
+(function(){
+  const clock=document.getElementById('tbClock');
+  if(clock){
+    const p=n=>String(n).padStart(2,'0');
+    const tick=()=>{
+      const d=new Date();
+      clock.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' local';
+      clock.title=d.toDateString()+' · UTC '+p(d.getUTCHours())+':'+p(d.getUTCMinutes());
+    };
+    tick(); setInterval(tick,1000);
+  }
+  const o=document.getElementById('tbOutlets'), w=document.getElementById('tbOwners');
+  if(o) o.innerHTML='<b>'+DATA.length+'</b> outlets';
+  if(w && typeof TREE!=='undefined') w.innerHTML='<b>'+TREE.length+'</b> owners';
+})();
+
+// ============ HERO FX ============
+// Canvas behind the hero: slow radar sweep + drifting particles.
+// Pauses when the hero is off screen, the tab is hidden, or reduced motion is on.
+(function(){
+  const cv=document.getElementById('heroFx'); if(!cv||!cv.getContext) return;
+  const ctx=cv.getContext('2d'); const hero=cv.parentElement;
+  const rm=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  let W=0,H=0,raf=0,running=false,inView=true;
+  const dots=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.4,v:Math.random()*.25+.05,ph:Math.random()*6.283}));
+  function size(){
+    const b=cv.getBoundingClientRect(); if(!b.width||!b.height) return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    W=b.width;H=b.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(ts){
+    if(!W||!H) return;
+    ctx.clearRect(0,0,W,H);
+    const t=(ts||0)/1000;
+    const cx=W*0.5, cy=H*1.04, R=Math.max(W*0.62,H*1.08);
+    // radar rings (upper half)
+    for(let i=1;i<=4;i++){
+      ctx.beginPath(); ctx.arc(cx,cy,R*i/4,Math.PI,Math.PI*2);
+      ctx.strokeStyle='rgba(56,189,248,'+(0.11-i*0.018).toFixed(3)+')'; ctx.lineWidth=1; ctx.stroke();
+    }
+    // rotating sweep wedge
+    const a=Math.PI+((t*0.42)%Math.PI);
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*0.78);
+    g.addColorStop(0,'rgba(56,189,248,0.03)');
+    g.addColorStop(.55,'rgba(56,189,248,0.07)');
+    g.addColorStop(1,'rgba(56,189,248,0.24)');
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R*0.78,a-0.5,a); ctx.closePath(); ctx.fillStyle=g; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(a)*R*0.78,cy+Math.sin(a)*R*0.78);
+    ctx.strokeStyle='rgba(56,189,248,0.5)'; ctx.lineWidth=1.5; ctx.stroke();
+    // drifting particles
+    for(const p of dots){
+      p.x+=p.v*0.000016*16; if(p.x>1.05)p.x=-0.05;
+      const x=p.x*W, y=p.y*H, al=0.22+0.32*(0.5+0.5*Math.sin(t*1.1+p.ph));
+      ctx.beginPath(); ctx.arc(x,y,p.r,0,6.283); ctx.fillStyle='rgba(148,210,255,'+al.toFixed(3)+')'; ctx.fill();
+    }
+  }
+  function frame(ts){ if(!running) return; draw(ts); raf=requestAnimationFrame(frame); }
+  function shouldRun(){ return inView && !document.hidden && !rm.matches; }
+  function update(){
+    size();
+    if(shouldRun()){ if(!running){ running=true; raf=requestAnimationFrame(frame); } }
+    else { running=false; cancelAnimationFrame(raf); ctx.clearRect(0,0,W,H); }
+  }
+  update();
+  addEventListener('resize',()=>{clearTimeout(window._fxrt);window._fxrt=setTimeout(update,150)});
+  document.addEventListener('visibilitychange',update);
+  if('IntersectionObserver' in window){ new IntersectionObserver(es=>{inView=es[0].isIntersecting;update();},{threshold:0}).observe(hero); }
+  if(rm.addEventListener) rm.addEventListener('change',update);
+})();
 
 // init
 renderFormula(); renderArena(); renderDeck(); renderFlip(); renderModelChart();
