@@ -34,6 +34,8 @@
   --hot:#f87171; --warm:#fbbf24; --cool:#38bdf8; --grn:#22c55e;
   --txt:#e6eef6; --dim:#8598aa; --dim2:#6d8093;
   --shadow:0 10px 30px rgba(0,0,0,.35); --radius:14px;
+  --barf:#4ade80; --bart:#38bdf8; --barb:#fb923c; --barr:#c084fc;
+  --tier-high:#22c55e; --tier-mid:#fbbf24; --tier-low:#f87171;
   --sans:'Segoe UI',system-ui,sans-serif;
   --mono:'Cascadia Mono',ui-monospace,'SF Mono',Consolas,monospace;
 }
@@ -51,6 +53,8 @@ body[data-theme="light"]{
   --hot:#b91c1c; --warm:#b45309; --cool:#0369a1; --grn:#15803d;
   --txt:#0f172a; --dim:#475569; --dim2:#64748b;
   --shadow:0 10px 30px rgba(15,23,42,.12);
+  --barf:#15803d; --bart:#0369a1; --barb:#b45309; --barr:#6d28d9;
+  --tier-high:#15803d; --tier-mid:#b45309; --tier-low:#b91c1c;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 :focus-visible{outline:2px solid var(--cool);outline-offset:2px;border-radius:8px}
@@ -307,6 +311,9 @@ body[data-theme="light"] .topbar{background:rgba(255,255,255,.9)}
 .tb-alerts{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 22px;border-bottom:1px solid var(--line);background:rgba(14,21,29,.55)}
 body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
 body[data-theme="light"] .tb-alerts{background:rgba(255,255,255,.75)}
+body[data-theme="light"] .status.high{color:#15803d;border-color:rgba(21,128,61,.45);background:rgba(21,128,61,.12)}
+body[data-theme="light"] .status.mid{color:#b45309;border-color:rgba(180,83,9,.45);background:rgba(180,83,9,.12)}
+body[data-theme="light"] .status.low{color:#b91c1c;border-color:rgba(185,28,28,.45);background:rgba(185,28,28,.12)}
 .tb-att{font:800 .62rem var(--mono);letter-spacing:1.2px;color:#fbbf24}
 .tb-al{padding:3px 10px;border-radius:99px;border:1px solid;font-size:.68rem;line-height:1.45}
 .tb-al b{color:var(--txt);font-weight:700}
@@ -345,9 +352,9 @@ body[data-theme="light"] .tb-alerts{background:rgba(255,255,255,.75)}
 .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:start}
 .row-card{--tier:#38bdf8;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-top:3px solid var(--tier);border-radius:14px;cursor:pointer;overflow:hidden;text-align:left;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .4s,box-shadow .25s,border-color .25s}
 .row-card:hover{border-color:var(--line2);border-top-color:var(--tier);box-shadow:var(--shadow);transform:translateY(-3px)}
-.row-card.tier-high{--tier:#22c55e}
-.row-card.tier-mid{--tier:#fbbf24}
-.row-card.tier-low{--tier:#f87171}
+.row-card.tier-high{--tier:var(--tier-high)}
+.row-card.tier-mid{--tier:var(--tier-mid)}
+.row-card.tier-low{--tier:var(--tier-low)}
 .card-main{padding:14px 16px 15px}
 .card-top{display:flex;align-items:center;gap:7px;margin-bottom:9px}
 .card-top .rank{background:var(--track);border:1px solid var(--line2);border-radius:7px;padding:2px 7px;font:700 .7rem var(--mono);color:var(--txt)}
@@ -823,7 +830,7 @@ function renderDeck(){
       <div class="card-meta">${d.type} · ${d.lang}</div>
       <div class="card-score">
         <div class="score-big">${d.score}<small>/100 trust</small></div>
-        <div class="card-bars">${bar('F','Kefaktualan','#4ade80')}${bar('T','Ketelusan pemilikan','#38bdf8')}${bar('B','Keseimbangan','#fb923c')}${bar('R','Rekod prestasi','#c084fc')}</div>
+        <div class="card-bars">${bar('F','Kefaktualan','var(--barf)')}${bar('T','Ketelusan pemilikan','var(--bart)')}${bar('B','Keseimbangan','var(--barb)')}${bar('R','Rekod prestasi','var(--barr)')}</div>
       </div>
       <div class="card-owner"><b>Owner:</b> ${d.owner}</div>
      </div>
