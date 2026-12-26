@@ -371,6 +371,16 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
  .tb-alerts{padding:8px 12px;justify-content:flex-start}
  .deck{grid-template-columns:1fr}
 }
+/* PHONE JUMP MENU */
+.jump{display:none}
+#model,#arena,#treeSection,#deck,#flipSection,#sources{scroll-margin-top:72px}
+@media(max-width:640px){
+ .jump{display:flex;gap:6px;overflow-x:auto;padding:6px 14px 8px;border-top:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .jump::-webkit-scrollbar{display:none}
+ .jump a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 12px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--dim);font:600 .7rem var(--mono);letter-spacing:.3px;text-decoration:none;white-space:nowrap;touch-action:manipulation}
+ .jump a.active{color:#06121c;background:var(--cool);border-color:transparent;font-weight:800}
+ #model,#arena,#treeSection,#deck,#flipSection,#sources{scroll-margin-top:106px}
+}
 </style>
 </head>
 <body>
@@ -387,6 +397,14 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
       <span class="tb-clock" id="tbClock" title="Local time">--:--:--</span>
     </div>
   </div>
+  <nav class="jump" id="jump" aria-label="Jump to section">
+    <a href="#model">🧮 Model</a>
+    <a href="#arena">⚔️ Arena</a>
+    <a href="#treeSection">🌳 Owners</a>
+    <a href="#deck">🗂️ Ranking</a>
+    <a href="#flipSection">🔄 Flip</a>
+    <a href="#sources">📚 Sources</a>
+  </nav>
 </header>
 <div class="tb-alerts" aria-label="Context notes">
   <span class="tb-att">⚠ CONTEXT</span>
@@ -471,7 +489,7 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
 </section>
 
 <!-- SOURCES -->
-<section>
+<section id="sources">
   <h2 class="sec-title acc-blue"><span class="sec-ico" aria-hidden="true">📚</span>Sources &amp; Methodology</h2>
   <p class="sec-sub">Every leaning call traces to documented evidence. Scores are editorial estimates informed by these sources.</p>
   <div class="src-grid">
@@ -1144,6 +1162,33 @@ outletEls.forEach((el,ix)=>{
   document.addEventListener('visibilitychange',update);
   if('IntersectionObserver' in window){ new IntersectionObserver(es=>{inView=es[0].isIntersecting;update();},{threshold:0}).observe(hero); }
   if(rm.addEventListener) rm.addEventListener('change',update);
+})();
+
+// ============ PHONE JUMP MENU ============
+(function(){
+  const nav=document.getElementById('jump'); if(!nav) return;
+  const links=[...nav.querySelectorAll('a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  let rafId=0;
+  function update(){
+    if(getComputedStyle(nav).display==='none') return;
+    const y=window.scrollY;
+    let cur=0;
+    secs.forEach((s,i)=>{ if(!s) return; if(s.getBoundingClientRect().top+y<=y+140) cur=i; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur=links.length-1;
+    links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+    const act=links[cur];
+    if(act){
+      const l=act.offsetLeft-nav.offsetLeft;
+      if(l<nav.scrollLeft||l+act.offsetWidth>nav.scrollLeft+nav.clientWidth){
+        nav.scrollTo({left:Math.max(0,l-40),behavior:'smooth'});
+      }
+    }
+  }
+  addEventListener('scroll',()=>{ if(rafId) return; rafId=requestAnimationFrame(()=>{ rafId=0; update(); }); },{passive:true});
+  addEventListener('resize',update);
+  nav.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a) setTimeout(update,60); });
+  update();
 })();
 
 // init
