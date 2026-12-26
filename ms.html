@@ -467,6 +467,13 @@ body[data-theme="light"] .status.low{color:#b91c1c;border-color:rgba(185,28,28,.
 .lang-switch a.active{background:linear-gradient(135deg,var(--cool),#22d3ee);color:#06121c}
 .lang-switch a:hover:not(.active){color:var(--txt);background:var(--panel)}
 @media(max-width:640px){.lang-switch{padding:2px;gap:1px}.lang-switch a{padding:2px 7px;font-size:.58rem}}
+/* THEME SWITCH (top bar) */
+.theme-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:999px;background:var(--card);margin-left:6px;flex:0 0 auto}
+.theme-switch .theme-btn{padding:3px 8px;border:0;background:transparent;border-radius:999px;font:600 .62rem var(--mono);color:var(--dim);display:inline-flex;align-items:center;gap:5px;cursor:pointer;transition:.2s}
+.theme-switch .theme-btn:hover{color:var(--txt)}
+.theme-switch .theme-btn.on{background:var(--cool);color:#06121c}
+.theme-switch .swatch{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+@media(max-width:640px){.theme-switch{padding:2px;gap:1px}.theme-switch .theme-btn{padding:2px 6px;font-size:.56rem;gap:4px}.theme-switch .swatch{width:8px;height:8px}}
 </style>
 </head>
 <body>
@@ -483,6 +490,11 @@ body[data-theme="light"] .status.low{color:#b91c1c;border-color:rgba(185,28,28,.
       <span class="tb-clock" id="tbClock" title="Local time">--:--:--</span>
     </div>
     <div class="lang-switch" aria-label="Bahasa"><a href="index.html">EN</a><a class="active" href="ms.html">BM</a></div>
+    <div class="theme-switch" role="group" aria-label="Tema">
+      <button type="button" class="theme-btn on" data-theme="dark" aria-pressed="true"><span class="swatch" style="background:#070b10" aria-hidden="true"></span>Konsol</button>
+      <button type="button" class="theme-btn" data-theme="midnight" aria-pressed="false"><span class="swatch" style="background:#000" aria-hidden="true"></span>Tengah Malam</button>
+      <button type="button" class="theme-btn" data-theme="light" aria-pressed="false"><span class="swatch" style="background:#f1f5f9;border:1px solid #94a3b8" aria-hidden="true"></span>Siang</button>
+    </div>
   </div>
   <nav class="jump" id="jump" aria-label="Lompat ke bahagian">
     <a href="#model">🧮 Model</a>
@@ -507,11 +519,6 @@ body[data-theme="light"] .status.low{color:#b91c1c;border-color:rgba(185,28,28,.
   <h1>SIAPA PEMILIK <em>BERITA ANDA?</em></h1>
   <p>Siapa pemilik berita Malaysia — dan berapa banyak anda boleh percaya? Pengesah berasaskan data untuk setiap agensi berita utama Malaysia: pemilikan didokumenkan, bukti kecenderungan politik, dan model amanah matematik yang telus yang boleh anda ubah suai sendiri.</p>
   <div class="hook"><b>▸</b> Mula dengan Model Amanah di bawah — Skor Amanah ialah formula, bukan pendapat</div>
-  <div class="themes" id="themes" role="group" aria-label="Theme">
-    <button type="button" class="theme-btn on" data-theme="dark" aria-pressed="true"><span class="swatch" style="background:#070b10" aria-hidden="true"></span>Konsol</button>
-    <button type="button" class="theme-btn" data-theme="midnight" aria-pressed="false"><span class="swatch" style="background:#000" aria-hidden="true"></span>Tengah Malam</button>
-    <button type="button" class="theme-btn" data-theme="light" aria-pressed="false"><span class="swatch" style="background:#f1f5f9;border:1px solid #94a3b8" aria-hidden="true"></span>Siang</button>
-  </div>
 </section>
 
 <div class="ticker"><div class="ticker-inner" id="ticker"></div></div>
