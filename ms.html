@@ -624,8 +624,8 @@ const DATA=[
 {name:"Harakah / Harakahdaily",tag:"opp",type:"Party organ",lang:"BM",lean:.95,F:58,T:90,B:12,R:30,owner:"Owned and published by PAS.",evid:"Officially PAS's party newspaper — party line by design, not independent journalism.",focus:"Islamist politics, PAS party news.",deep:"Factually adequate on party matters and its own events; the penalty is balance and independence, not fabrication. Read it as the authoritative record of PAS's position, not as neutral coverage."},
 {name:"Sarawak Report",tag:"opp",type:"Investigative portal",lang:"EN",lean:.88,F:70,T:55,B:25,R:62,owner:"Clare Rewcastle-Brown.",evid:"Blocked in Malaysia 2015 over 1MDB reporting; key scoops later validated by DOJ/courts; one fabricated-document episode (2016).",focus:"1MDB, Sarawak politics, corruption exposés.",deep:"High-impact single-issue crusader. Verify independently; 1MDB scoops largely held up."},
 {name:"The Mole / Rakyat Post",tag:"gov",type:"Online portals",lang:"EN",lean:.22,F:58,T:45,B:30,R:45,owner:"The Mole linked to UMNO-aligned bloggers (Ahirudin 'Rocky' Attan).",evid:"Founders documented UMNO-aligned journalists; content analyses show consistent pro-BN framing.",focus:"Politics, commentary.",deep:"Commentary-first; treat as opinion with selective facts."},
-{name:"Borneo Post / See Hua & Daily Express",tag:"gov",type:"Regional dailies",lang:"EN/BM/CN",lean:.20,F:72,T:55,B:55,R:62,owner:"KTS Group (Lau family, Sarawak timber tycoons); Daily Express corporate.",evid:"Timber-tycoon ownership with documented state-government alignment; pro-GPS editorial line.",focus:"East Malaysian regional news.",deep:"Best Borneo tempatan coverage; politics favors state government."},
-{name:"Sinar Harian",tag:"gov",type:"Regional Malay daily",lang:"BM",lean:.30,F:68,T:55,B:50,R:58,owner:"Kumpulan Karangkraf.",evid:"Commercial ownership but historically UMNO-aligned patronage networks; conservative-Malay focus.",focus:"East coast & suburban Malay news.",deep:"Decent tempatan reporting; conservative tilt."},
+{name:"Borneo Post / See Hua & Daily Express",tag:"gov",type:"Regional dailies",lang:"EN/BM/CN",lean:.20,F:72,T:55,B:55,R:62,owner:"KTS Group (Lau family, Sarawak timber tycoons); Daily Express corporate.",evid:"Timber-tycoon ownership with documented state-government alignment; pro-GPS editorial line.",focus:"East Malaysian regional news.",deep:"Best Borneo local coverage; politics favors state government."},
+{name:"Sinar Harian",tag:"gov",type:"Regional Malay daily",lang:"BM",lean:.30,F:68,T:55,B:50,R:58,owner:"Kumpulan Karangkraf.",evid:"Commercial ownership but historically UMNO-aligned patronage networks; conservative-Malay focus.",focus:"East coast & suburban Malay news.",deep:"Decent local reporting; conservative tilt."},
 {name:"PN-aligned portals (Agenda Daily/Getaran)",tag:"opp",type:"Online portals",lang:"BM",lean:.90,F:45,T:35,B:15,R:30,owner:"Privately owned, opaque; editorially PN/PAS-aligned.",evid:"Repeated MCMC warnings and fact-check failures; consistent amplification of PN narratives 2022–2025.",focus:"Malay political commentary.",deep:"Highly partisan; verify everything."},
 {name:"Social aggregators (FB/TikTok portals)",tag:"opp",type:"Social media",lang:"BM",lean:.92,F:25,T:10,B:5,R:10,owner:"Anonymous operators, often cross-border (MCMC-documented).",evid:"MCMC & academic investigations found coordinated inauthentic behaviour pushing PN-aligned, racially-charged content, esp. GE15.",focus:"Viral political content, grievance amplification.",deep:"Frequent fabrications and doctored media — disinformation risk, not news."}
 ];
@@ -788,7 +788,7 @@ function renderDeck(){
   let rows=DATA.map((d,i)=>({...d,i,score:trustOf(d)})).filter(d=>d.name.toLowerCase().includes(q));
   rows.sort((a,b)=>{
     let va,vb;
-    if(sortKey==='name'){va=a.name;vb=b.name;return sortDesc?vb.tempataneCompare(va):va.tempataneCompare(vb);}
+    if(sortKey==='name'){va=a.name;vb=b.name;return sortDesc?vb.localeCompare(va):va.localeCompare(vb);}
     if(sortKey==='score'){va=a.score;vb=b.score;}else{va=a[sortKey];vb=b[sortKey];}
     return sortDesc?vb-va:va-vb;
   });
@@ -911,9 +911,9 @@ function monogram(name,party){
   const c=party?'#4f8ef7':AV_COLORS[[...name].reduce((s,ch)=>s+ch.charCodeAt(0),0)%AV_COLORS.length];
   return `<div class="owner-img mono" style="background:linear-gradient(135deg,${c},${c}88);border-color:${c}">${init}</div>`;
 }
-// user-supplied photos (persisted in tempatanStorage) override monograms
+// user-supplied photos (persisted in localStorage) override monograms
 function ownerPhotoHTML(t,i){
-  const saved=tempatanStorage.getItem('ownerphoto_'+i);
+  const saved=localStorage.getItem('ownerphoto_'+i);
   const src=saved||t.img;
   if(src)return `<img class="owner-img ${t.logo?'logo':''} ${t.party?'party':''}" src="${src}" alt="${t.name}">`;
   return monogram(t.name,t.party);
@@ -923,7 +923,7 @@ window.uploadOwnerPhoto=(i)=>{
   inp.onchange=()=>{
     const f=inp.files[0];if(!f)return;
     const r=new FileReader();
-    r.onload=()=>{try{tempatanStorage.setItem('ownerphoto_'+i,r.result);}catch(e){alert('Image too large to persist — it will show for this session only.');}
+    r.onload=()=>{try{localStorage.setItem('ownerphoto_'+i,r.result);}catch(e){alert('Image too large to persist — it will show for this session only.');}
       ownerEls[i].querySelector('.owner-row').firstChild.outerHTML=`<img class="owner-img" src="${r.result}">`;};
     r.readAsDataURL(f);
   };
@@ -932,7 +932,7 @@ window.uploadOwnerPhoto=(i)=>{
 TREE.forEach((t,i)=>{
   const n=document.createElement('div');n.className='tnode owner-chip';n.setAttribute('role','button');n.setAttribute('tabindex','0');n.setAttribute('aria-pressed','false');
   const img=ownerPhotoHTML(t,i);
-  n.innerHTML=`<div class="owner-row">${img}<div><div class="owner-name">${t.name}</div><div class="owner-role">${t.org}</div></div></div><div class="tip">📎 ${t.note}<br><span class="photo-link" role="button" tabindex="0" onclick="event.stopPropagation();uploadOwnerPhoto(${i})">📷 ${tempatanStorage.getItem('ownerphoto_'+i)||t.img?'replace photo':'add photo'}</span></div>`;
+  n.innerHTML=`<div class="owner-row">${img}<div><div class="owner-name">${t.name}</div><div class="owner-role">${t.org}</div></div></div><div class="tip">📎 ${t.note}<br><span class="photo-link" role="button" tabindex="0" onclick="event.stopPropagation();uploadOwnerPhoto(${i})">📷 ${localStorage.getItem('ownerphoto_'+i)||t.img?'replace photo':'add photo'}</span></div>`;
   colOwners.appendChild(n);ownerEls.push(n);
 });
 OUTLETS.forEach(o=>{
