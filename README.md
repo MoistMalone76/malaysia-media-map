@@ -71,6 +71,8 @@ On screens 640 px wide or less the page folds: 6 of 18 owners, 6 of 31 outlets a
 
 Open `index.html` in any browser. No build step, no server, no dependencies.
 
+A Malay-language version is available at `ms.html`.
+
 For a local server (useful for phone testing):
 
 ```bash
