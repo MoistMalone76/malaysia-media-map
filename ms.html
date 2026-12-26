@@ -383,7 +383,7 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
  .jump::-webkit-scrollbar{display:none}
  .jump a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 12px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--dim);font:600 .7rem var(--mono);letter-spacing:.3px;text-decoration:none;white-space:nowrap;touch-action:manipulation}
  .jump a.active{color:#06121c;background:var(--cool);border-color:transparent;font-weight:800}
- #model,#arena,#treeSection,#deck,#flipSection,#sources{scroll-margin-top:106px}
+ #model,#arena,#treeSection,#deck,#flipSection,#sources{scroll-margin-top:135px}
 }
 /* PHONE: 2-COLUMN LEADERBOARD CARDS */
 @media(max-width:640px){
@@ -441,6 +441,12 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
  .jump{padding:3px 16px 6px;gap:2px}
  .jump a{padding:2px 9px;font-size:.64rem}
 }
+/* LANGUAGE SWITCH */
+.lang-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:999px;background:var(--card);margin-left:6px;flex:0 0 auto}
+.lang-switch a{padding:3px 9px;border-radius:999px;font:700 .62rem var(--mono);text-decoration:none;color:var(--dim);letter-spacing:.4px}
+.lang-switch a.active{background:linear-gradient(135deg,var(--cool),#22d3ee);color:#06121c}
+.lang-switch a:hover:not(.active){color:var(--txt);background:var(--panel)}
+@media(max-width:640px){.lang-switch{padding:2px;gap:1px}.lang-switch a{padding:2px 7px;font-size:.58rem}}
 </style>
 </head>
 <body>
@@ -456,6 +462,7 @@ body[data-theme="midnight"] .tb-alerts{background:rgba(5,8,12,.6)}
       <span class="tb-chip" id="tbOwners">18 pemilik</span>
       <span class="tb-clock" id="tbClock" title="Local time">--:--:--</span>
     </div>
+    <div class="lang-switch" aria-label="Bahasa"><a href="index.html">EN</a><a class="active" href="ms.html">BM</a></div>
   </div>
   <nav class="jump" id="jump" aria-label="Lompat ke bahagian">
     <a href="#model">🧮 Model</a>
