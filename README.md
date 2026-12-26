@@ -20,3 +20,7 @@ Open `index.html` in a browser. No build step and no server are needed. All imag
 ## Notes
 
 The scores are estimates for discussion and learning. They are not a survey result.
+
+## License
+
+MIT. See `LICENSE`.
